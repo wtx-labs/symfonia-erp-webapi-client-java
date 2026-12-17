@@ -15,6 +15,8 @@ public class GsonConfig {
                 .setStrictness(Strictness.LENIENT)
                 .registerTypeAdapter(OffsetDateTime.class, new OffsetDateTimeAdapter())
                 .registerTypeAdapter(LocalDate.class, new LocalDateAdapter())
+                // Adapter for the oneOf response of GET /Contractors (single Contractor or list of Contractors).
+                .registerTypeAdapterFactory(new pl.wtx.symfonia.api.client.model.GetContractors200Response.CustomTypeAdapterFactory())
                 .create();
     
     }
