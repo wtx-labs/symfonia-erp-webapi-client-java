@@ -95,7 +95,7 @@ public class GetContractors200Response extends AbstractOpenApiSchema {
                     // check if the actual instance is of the type `List<Contractor>`
                     if (value.getActualInstance() instanceof List<?>) {
                         List<?> list = (List<?>) value.getActualInstance();
-                        if (!list.isEmpty() && list.get(0) instanceof Contractor) {
+                        if ((list.isEmpty() || list.get(0) instanceof Contractor)) {
                             JsonArray array = adapterListContractor.toJsonTree((List<Contractor>)value.getActualInstance()).getAsJsonArray();
                             elementAdapter.write(out, array);
                             return;
@@ -196,7 +196,7 @@ public class GetContractors200Response extends AbstractOpenApiSchema {
 
         if (instance instanceof List<?>) {
             List<?> list = (List<?>) instance;
-            if (!list.isEmpty() && list.get(0) instanceof Contractor) {
+            if ((list.isEmpty() || list.get(0) instanceof Contractor)) {
                 super.setActualInstance(instance);
                 return;
             }
